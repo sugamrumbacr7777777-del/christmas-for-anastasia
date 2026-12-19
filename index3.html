@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Merry Christmas, Anastasia</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #07111f;
+    --night-glow: #122a4a;
+    --gold: #f6c86e;
+    --gold-soft: #ffe6a8;
+    --pink: #ff7fa3;
+    --glass: rgba(255,255,255,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 35%, var(--night-glow) 0%, var(--night) 60%, #03070d 100%);
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+  }
+
+  /* Background snowfall canvas */
+  #bgSnow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .scene {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .hidden { display: none !important; }
+
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    color: var(--gold-soft);
+    text-shadow: 0 0 20px rgba(246, 200, 110, 0.45);
+    line-height: 1.1;
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #c9d8eb;
+    opacity: 0.9;
+  }
+
+  /* The Snow Globe */
+  .globe-wrap {
+    position: relative;
+    width: 290px;
+    height: 330px;
+    margin: 28px auto 10px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .globe {
+    position: relative;
+    width: 270px;
+    height: 270px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 35% 25%, #ffffff40 0%, #9ec5ff22 25%, #0e2544 70%, #06101e 100%);
+    box-shadow:
+      inset 0 0 40px rgba(255,255,255,0.28),
+      inset 0 -20px 40px rgba(0,0,0,0.55),
+      0 0 45px rgba(246, 200, 110, 0.35),
+      0 0 90px rgba(120, 180, 255, 0.18);
+    border: 2px solid rgba(255,255,255,0.35);
+    transition: transform 0.15s ease;
+    transform-origin: 50% 90%;
+  }
+
+  .globe.shake {
+    animation: globeShake 0.55s cubic-bezier(.36,.07,.19,.97) both;
+  }
+
+  @keyframes globeShake {
+    10%, 90% { transform: rotate(-4deg) scale(1.02); }
+    20%, 80% { transform: rotate(6deg) scale(1.03); }
+    30%, 50%, 70% { transform: rotate(-8deg) scale(1.04); }
+    40%, 60% { transform: rotate(8deg) scale(1.04); }
+  }
+
+  /* Glass highlight */
+  .globe::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 32px;
+    width: 90px;
+    height: 45px;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.75), transparent 70%);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* Inside snow canvas */
+  #globeSnow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+  }
+
+  /* Snowy hill inside */
+  .hill {
+    position: absolute;
+    bottom: -18px;
+    left: -10%;
+    width: 120%;
+    height: 90px;
+    background: radial-gradient(ellipse at 50% 0%, #ffffff 0%, #d7e6f5 55%, #9db4cc 100%);
+    border-radius: 50% 50% 0 0;
+    z-index: 2;
+    box-shadow: 0 -8px 20px rgba(255,255,255,0.45);
+  }
+
+  /* Tree inside */
+  .tree {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: 86px;
+    height: 120px;
+  }
+  .tree .tier {
+    width: 0; height: 0;
+    margin: 0 auto;
+    border-left: 28px solid transparent;
+    border-right: 28px solid transparent;
+    border-bottom: 38px solid #1d7a4b;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  }
+  .tree .tier:nth-child(2) {
+    width: 0; height: 0;
+    border-left: 24px solid transparent;
+    border-right: 24px solid transparent;
+    border-bottom: 36px solid #24945b;
+    margin-top: -14px;
+  }
+  .tree .tier:nth-child(3) {
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 30px solid #2eb06d;
+    margin-top: -12px;
+  }
+  .tree .star {
+    width: 14px; height: 14px;
+    background: gold;
+    background: radial-gradient(circle, #fff6cc, #f6c86e);
+    border-radius: 50%;
+    margin: 0 auto 4px;
+    box-shadow: 0 0 14px #f6c86e;
+  }
+
+  /* Base */
+  .base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 62px;
+    border-radius: 12px 12px 22px 22px;
+    background: linear-gradient(180deg, #7a4b24 0%, #4f2f15 55%, #2f1a0a 100%);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.65), inset 0 2px 4px rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+  }
+
+  .base span {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.35rem;
+    color: var(--gold-soft);
+    letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  }
+
+  /* Progress + memory card */
+  .progress {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    color: var(--gold-soft);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .memory-card {
+    margin: 14px auto 0;
+    max-width: 380px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+
+  .memory-label {
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .memory-text {
+    font-size: 1.02rem;
+    color: #f3f8ff;
+    line-height: 1.45;
+  }
+
+  .btn {
+    margin-top: 18px;
+    padding: 13px 26px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffd57a, #e69b3a);
+    color: #2b1705;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(230, 155, 58, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(230,155,58,0.55); }
+  .btn:active { transform: scale(0.97); }
+
+  /* Final Letter */
+  .letter-card {
+    margin: 22px auto 0;
+    max-width: 440px;
+    padding: 28px 26px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #fff9f0 0%, #f3e4ce 100%);
+    color: #2f2218;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 40px rgba(246,200,110,0.3);
+    text-align: left;
+    line-height: 1.6;
+  }
+
+  .letter-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    text-align: center;
+    color: #8a3b2e;
+    margin-bottom: 14px;
+  }
+
+  .letter-card p { margin-bottom: 12px; font-size: 1rem; }
+  .letter-card .ps {
+    margin-top: 14px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    color: #7b2d26;
+  }
+
+  .back-btn {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: none;
+    font-size: 0.92rem;
+    padding: 10px 20px;
+  }
+
+  /* Floating sparkles */
+  .sparkle {
+    position: fixed;
+    width: 6px; height: 6px;
+    background: radial-gradient(circle, #fff, #f6c86e);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.7;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0) scale(1); opacity: 0.8; }
+    to { transform: translateY(-110vh) scale(0.3); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bgSnow"></canvas>
+
+<!-- MAIN GLOBE SCENE -->
+<div class="scene" id="globeScene">
+  <h1>Merry Christmas,<br>my Cutiepie</h1>
+  <p class="subtitle">Tap the globe to shake it and unlock a memory.</p>
+
+  <div class="globe-wrap" id="globeWrap">
+    <div class="globe" id="globe">
+      <canvas id="globeSnow"></canvas>
+      <div class="tree">
+        <div class="star"></div>
+        <div class="tier"></div>
+        <div class="tier"></div>
+        <div class="tier"></div>
+      </div>
+      <div class="hill"></div>
+    </div>
+    <div class="base"><span>For Anastasia</span></div>
+  </div>
+
+  <div class="progress" id="progress">0 / 7 memories unlocked</div>
+
+  <div class="memory-card" id="memoryCard">
+    <div class="memory-label" id="memoryLabel">Shake the globe</div>
+    <div class="memory-text" id="memoryText">Every tap unlocks one little piece of us.</div>
+  </div>
+
+  <button class="btn hidden" id="openGiftBtn">Open my real gift 🎁</button>
+</div>
+
+<!-- LETTER SCENE -->
+<div class="scene hidden" id="letterScene">
+  <h1>For You, Always</h1>
+  <div class="letter-card">
+    <h2>My Tipsy Girl</h2>
+    <p>So many smiles and little moments.</p>
+    <p>So many late-night voice notes, chaotic typos, and memories I didn’t know I needed.
+
+<p>I know you’ve been carrying a lot lately. I know there are days when getting out of bed feels like a mountain, days when your mind is loud, days when you feel judged, exhausted, or like you have to pretend you’re okay just to get through the day. I know you’ve spent a lot of your life wearing a smile when you were hurting inside.</p>
+
+<p>But with me, you don’t have to hide. You never have to pretend.</p>
+
+
+<p>You can be tired. You can be messy. You can be chaotic. You can cry, overthink, lose motivation, or have a bad day and none of it changes how I see you. You don’t have to be the “strong one” all the time. You don’t have to have everything figured out.</p>
+
+
+<p>I am so proud of you. I am proud of how strong you are even when you don’t feel strong. I am proud of how honest you are, how mature you are, how you keep going even when it’s hard. I am proud of the way you still laugh and send me your chaotic voice notes even after everything.</p>
+
+
+<p>I may not be perfect, but I promise you this: whenever you share a wish, a dream, a fear, or even a silly thought, I’ll always try my best to be there for you. Your struggles don’t scare me. Your health, your past, your bad days none of it makes me love you less. If anything, it makes me respect you more.</p>
+
+
+<p>You are not a burden. You are not “too much.” You are not broken. You are just human, and you are beautiful to me exactly as you are on the good days and the bad days.</p>
+
+
+
+
+
+
+
+ Thank you for trusting me. Thank you for letting me know the real you</p>
+    <p><strong>Thank you for being you. Merry Christmas ❤️🎄</strong></p>
+    <p class="ps">P.S. The 8th memory isn’t in the globe it’s the day I finally get to hug you in person.</p>
+  </div>
+  <button class="btn back-btn" id="backBtn">Back to the snow globe</button>
+</div>
+
+<script>
+/* ---------- MEMORIES (customize these!) ---------- */
+const memories = [
+  "The day we matched and you gave me a whole lesson about Wallachia.",
+  "“GOOSNIGHT FOE REALL”  still my favorite typo.",
+  "Your Hello Kitty bag and panda slippers.",
+  "The TikTok chocolate-bar perfume that smells like roses.",
+  "My favorite Slytherin who tells guys to get lost.",
+  "Synchronized showering and 6-minute voice notes.",
+  "The fact that out of everywhere, we ended up finding each other."
+];
+
+let unlocked = 0;
+const maxUnlocked = memories.length;
+
+const globe = document.getElementById('globe');
+const progressEl = document.getElementById('progress');
+const memoryLabel = document.getElementById('memoryLabel');
+const memoryText = document.getElementById('memoryText');
+const openGiftBtn = document.getElementById('openGiftBtn');
+
+function unlockNextMemory() {
+  if (unlocked >= maxUnlocked) return;
+  const idx = unlocked;
+  unlocked++;
+
+  globe.classList.remove('shake');
+  void globe.offsetWidth;
+  globe.classList.add('shake');
+
+  playChime();
+
+  memoryLabel.textContent = `Memory ${idx + 1}`;
+  memoryText.textContent = memories[idx];
+  progressEl.textContent = `${unlocked} / ${maxUnlocked} memories unlocked`;
+
+  if (unlocked === maxUnlocked) {
+    openGiftBtn.classList.remove('hidden');
+  }
+}
+
+document.getElementById('globeWrap').addEventListener('click', unlockNextMemory);
+
+/* Optional: shake phone to unlock */
+window.addEventListener('devicemotion', (e) => {
+  const acc = e.accelerationIncludingGravity;
+  if (!acc) return;
+  const mag = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+  if (mag > 28) unlockNextMemory();
+});
+
+/* ---------- Simple chime using Web Audio ---------- */
+let audioCtx;
+function playChime() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+    o.connect(g).connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + 0.6);
+  } catch (e) {}
+}
+
+/* ---------- Scene switching ---------- */
+const globeScene = document.getElementById('globeScene');
+const letterScene = document.getElementById('letterScene');
+openGiftBtn.addEventListener('click', () => {
+  globeScene.classList.add('hidden');
+  letterScene.classList.remove('hidden');
+  playChime();
+});
+document.getElementById('backBtn').addEventListener('click', () => {
+  letterScene.classList.add('hidden');
+  globeScene.classList.remove('hidden');
+});
+
+/* ---------- Snow inside globe ---------- */
+const gCanvas = document.getElementById('globeSnow');
+const gCtx = gCanvas.getContext('2d');
+function resizeGlobe() {
+  gCanvas.width = 270;
+  gCanvas.height = 270;
+}
+resizeGlobe();
+
+const flakes = Array.from({ length: 55 }, () => ({
+  x: Math.random() * 270,
+  y: Math.random() * 270,
+  r: Math.random() * 2.2 + 0.8,
+  vx: (Math.random() - 0.5) * 0.6,
+  vy: Math.random() * 1.2 + 0.5
+}));
+
+function drawGlobeSnow() {
+  gCtx.clearRect(0, 0, 270, 270);
+  gCtx.fillStyle = 'rgba(255,255,255,0.9)';
+  flakes.forEach(f => {
+    f.x += f.vx;
+    f.y += f.vy;
+    if (f.y > 270) { f.y = -5; f.x = Math.random() * 270; }
+    if (f.x < 0) f.x = 270;
+    if (f.x > 270) f.x = 0;
+    gCtx.beginPath();
+    gCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    gCtx.fill();
+  });
+  requestAnimationFrame(drawGlobeSnow);
+}
+drawGlobeSnow();
+
+/* ---------- Background snow ---------- */
+const bgCanvas = document.getElementById('bgSnow');
+const bgCtx = bgCanvas.getContext('2d');
+function resizeBg() {
+  bgCanvas.width = window.innerWidth;
+  bgCanvas.height = window.innerHeight;
+}
+resizeBg();
+window.addEventListener('resize', resizeBg);
+
+const bgFlakes = Array.from({ length: 70 }, () => ({
+  x: Math.random() * bgCanvas.width,
+  y: Math.random() * bgCanvas.height,
+  r: Math.random() * 2 + 0.6,
+  vy: Math.random() * 0.8 + 0.3,
+  vx: (Math.random() - 0.5) * 0.4
+}));
+
+function drawBgSnow() {
+  bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+  bgCtx.fillStyle = 'rgba(255,255,255,0.55)';
+  bgFlakes.forEach(f => {
+    f.y += f.vy;
+    f.x += f.vx;
+    if (f.y > bgCanvas.height) { f.y = -5; f.x = Math.random() * bgCanvas.width; }
+    if (f.x < 0) f.x = bgCanvas.width;
+    if (f.x > bgCanvas.width) f.x = 0;
+    bgCtx.beginPath();
+    bgCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    bgCtx.fill();
+  });
+  requestAnimationFrame(drawBgSnow);
+}
+drawBgSnow();
+
+/* Sparkles */
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.top = Math.random() * 100 + 'vh';
+  s.style.animationDuration = (6 + Math.random() * 8) + 's';
+  s.style.animationDelay = (Math.random() * 5) + 's';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
